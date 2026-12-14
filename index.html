@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tanques</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="stage" class="stage">
+      <canvas id="view" width="768" height="576"></canvas>
+
+      <div id="banner" class="ribbon" hidden>
+        <p id="banner-kicker">Tanques</p>
+        <h2 id="banner-title">Misión 1</h2>
+        <p id="banner-sub">Tanques enemigos: 1</p>
+        <p id="banner-tip"></p>
+      </div>
+
+      <div id="endcard" class="ribbon" hidden>
+        <h2 id="end-title">Misión superada</h2>
+        <p id="end-sub"></p>
+        <button id="end-btn" type="button" hidden>Jugar de nuevo</button>
+      </div>
+
+      <section id="menu" class="card">
+        <p class="kicker">1 a 3 jugadores</p>
+        <h1>Tanques</h1>
+        <p class="lead">Contra los tanques enemigos, en el mismo sofá o cada uno en su casa.</p>
+        <label class="field">
+          Tu nombre
+          <input id="player-name" maxlength="14" placeholder="Jugador" autocomplete="off" />
+        </label>
+        <div class="actions">
+          <button id="btn-solo" type="button">Jugar solo</button>
+          <button id="btn-host" class="secondary" type="button">Crear partida</button>
+        </div>
+        <form id="join-form" class="join">
+          <input id="join-code" maxlength="5" placeholder="CÓDIGO" autocomplete="off" />
+          <button type="submit">Unirse</button>
+        </form>
+        <p id="notice" class="notice"></p>
+        <ul class="help">
+          <li>WASD o flechas para moverte</li>
+          <li>El ratón apunta y el clic o espacio dispara</li>
+          <li>F, Q o el clic derecho suelta una mina</li>
+          <li>Las balas rebotan y también pueden darte a ti o a tu compañero</li>
+        </ul>
+      </section>
+
+      <section id="lobby" class="card" hidden>
+        <p class="kicker">Sala</p>
+        <h2 id="room-code" class="code">-----</h2>
+        <button id="btn-copy" class="ghost" type="button">Copiar código</button>
+        <p id="net-status" class="status"></p>
+        <ul id="lobby-players" class="roster"></ul>
+        <div class="mission-pick host-only">
+          <button id="btn-prev" class="ghost" type="button">◀</button>
+          <div>
+            <strong id="lobby-mission">Misión 1</strong>
+            <p id="lobby-detail"></p>
+          </div>
+          <button id="btn-next" class="ghost" type="button">▶</button>
+        </div>
+        <p id="guest-wait" hidden>El anfitrión elige la misión.</p>
+        <div class="actions">
+          <button id="btn-start" class="host-only" type="button">Empezar</button>
+          <button id="btn-leave-lobby" class="ghost" type="button">Salir</button>
+        </div>
+      </section>
+    </div>
+
+    <p id="tip" class="tip" hidden></p>
+    <footer id="hud" hidden>
+      <div id="scores" class="scores"></div>
+      <div class="mission-pill">
+        <span id="mission-name">Misión 1</span>
+        <span class="count">
+          <svg viewBox="0 0 32 20" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="10" rx="2" />
+            <rect x="18" y="8" width="10" height="4" rx="1" />
+            <circle cx="8" cy="17" r="2" />
+            <circle cx="16" cy="17" r="2" />
+          </svg>
+          × <b id="enemy-left">0</b>
+        </span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-mute" class="ghost" type="button">Sonido</button>
+        <button id="btn-leave" class="ghost" type="button">Salir</button>
+      </div>
+      <p class="hint">WASD mover · ratón apuntar · clic o espacio disparar · F mina · M sonido</p>
+    </footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
